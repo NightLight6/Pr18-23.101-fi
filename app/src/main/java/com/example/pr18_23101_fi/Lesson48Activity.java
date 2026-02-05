@@ -2,6 +2,8 @@ package com.example.pr18_23101_fi;
 
 import android.os.Bundle;
 import android.widget.ListView;
+
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -17,6 +19,17 @@ public class Lesson48Activity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.lesson48);
 
+        ArrayList<Map<String, Object>> data = getMaps();
+
+        String[] from = {ATTRIBUTE_NAME_TEXT, ATTRIBUTE_NAME_CHECKED, ATTRIBUTE_NAME_IMAGE};
+        int[] to = {R.id.tvText, R.id.chbChecked, R.id.ivImg};
+
+        MySimpleAdapter adapter = new MySimpleAdapter(this, data, R.layout.item48, from, to);
+        ((ListView) findViewById(R.id.lvMain)).setAdapter(adapter);
+    }
+
+    @NonNull
+    private static ArrayList<Map<String, Object>> getMaps() {
         String[] texts = {"Элемент 1", "Элемент 2", "Элемент 3"};
         boolean[] checked = {true, false, true};
         int[] images = {android.R.drawable.ic_menu_camera, android.R.drawable.ic_menu_gallery, android.R.drawable.ic_menu_slideshow};
@@ -29,11 +42,6 @@ public class Lesson48Activity extends AppCompatActivity {
             m.put(ATTRIBUTE_NAME_IMAGE, images[i]);
             data.add(m);
         }
-
-        String[] from = {ATTRIBUTE_NAME_TEXT, ATTRIBUTE_NAME_CHECKED, ATTRIBUTE_NAME_IMAGE};
-        int[] to = {R.id.tvText, R.id.chbChecked, R.id.ivImg};
-
-        MySimpleAdapter adapter = new MySimpleAdapter(this, data, R.layout.item48, from, to);
-        ((ListView) findViewById(R.id.lvMain)).setAdapter(adapter);
+        return data;
     }
 }
