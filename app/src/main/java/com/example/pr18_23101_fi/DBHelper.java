@@ -1,3 +1,5 @@
+package com.example.pr18_23101_fi;
+
 import android.content.Context;
 import android.database.sqlite.SQLiteDatabase;
 import android.database.sqlite.SQLiteOpenHelper;
