@@ -10,18 +10,27 @@
         android:label="@string/app_name"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
-        android:theme="@style/Theme.Pr1823101fi">
+        android:theme="@style/Theme.AppCompat.DayNight.NoActionBar">
+
         <activity
             android:name=".MainActivity"
             android:exported="true"
             android:label="@string/app_name"
-            android:theme="@style/Theme.Pr1823101fi">
+            tools:ignore="RedundantLabel">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
-
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <activity android:name=".Lesson48Activity" />
+        <activity android:name=".Lesson49Activity" />
+        <activity android:name=".Lesson50Activity" />
+        <activity android:name=".Lesson51Activity" />
+        <activity android:name=".Lesson52Activity" />
+        <activity android:name=".Lesson53Activity" />
+        <activity android:name=".Lesson54Activity" />
+
     </application>
 
 </manifest>
